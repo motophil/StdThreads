@@ -7,7 +7,7 @@ in millimetres.
 ## Contents
 
 - `ThreadMetric.scad` — metric thread dimensions and helical geometry.
-- `StandardPartMeasurements.scad` — selected screw, nut, and hex-key dimensions.
+- `StdPartMeasurements.scad` — selected screw, nut, and hex-key dimensions.
 - `Torx.scad` — Torx dimensions and 2D/3D profiles.
 - [`examples/basic_usage.scad`](examples/basic_usage.scad) — a small rendered
   example.
@@ -33,7 +33,7 @@ Import the files needed by your design with `use`:
 
 ```scad
 use <lib/StdThreads/ThreadMetric.scad>
-use <lib/StdThreads/StandardPartMeasurements.scad>
+use <lib/StdThreads/StdPartMeasurements.scad>
 
 diameter = 8;
 pitch = ThreadMetricPitch(diameter);
@@ -59,7 +59,7 @@ The thread tables include preferred-series sizes from M2 to M64 and selected
 popular sizes from series 2. Check the source tables for the exact supported
 diameters and pitches.
 
-### Fastener measurements (`StandardPartMeasurements.scad`)
+### Fastener measurements (`StdPartMeasurements.scad`)
 
 - `MetricWidthAcrossFlats(d)`
 - `MetricHeadCapAllenKey(d)` and `MetricCountersunkAllenKey(d)`
