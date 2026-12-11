@@ -4,6 +4,19 @@ StdThreads is an OpenSCAD library of parametric ISO metric thread profiles,
 common metric fastener measurements, and Torx drive profiles. Dimensions are
 in millimetres.
 
+It follows the profile described in DIN 13 / ISO 724 closely, including notch 
+root radius and tolerances (6g/6H). Nuts and bolts 3D-printed with default
+middle tolerance work very well with each other and off-the-shelf fasteners. 
+
+## Preview
+
+<p align="center">
+  <img src="images/thread.png" alt="Close-up render of a metric thread profile" width="48%">
+</p>
+<p align="center">
+  <img src="images/threadExample.png" alt="Rendered example of an external thread and a matching  internal thread with cutaways" width="48%">
+</p>
+
 ## Contents
 
 - `ThreadMetric.scad` — metric thread dimensions and helical geometry.
@@ -53,7 +66,8 @@ and adjust the path accordingly.
 - `ThreadMetricPitch(d)` returns the preferred pitch for nominal diameter `d`.
 - `ThreadMetric(h, d, pitch=0, tol=0, tolAuto=true, tolPercent=50, screw=true, left=false)` creates a helical thread. A non-positive `pitch` selects the preferred pitch. `screw=true` creates an external thread; `false` creates an internal thread profile. `left=true` selects a left-hand thread.
 - `ThreadMetricID`, `ThreadMetricOD`, `ThreadMetricFD`, and `ThreadMetricDepth` return the corresponding profile dimensions.
-- With `tolAuto=true`, the tolerance is derived from the library's ISO 965 model; `tolPercent` ranges from 0 (tightest) to 100 (loosest). With `tolAuto=false`, `tol` supplies the tolerance directly.
+- With `tolAuto=true`, the tolerance is derived from the library's ISO 965 model; `tolPercent` ranges from 0 (tightest) to 100 (loosest). This makes full use of the tolerance for the flank
+diameter and stays within the allowed range for all other measurements. With `tolAuto=false`, `tol` supplies the tolerance directly.
 
 The thread tables include preferred-series sizes from M2 to M64 and selected
 popular sizes from series 2. Check the source tables for the exact supported
