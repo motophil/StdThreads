@@ -28,6 +28,36 @@ middle tolerance work very well with each other and off-the-shelf fasteners.
 The tables cover selected standard sizes, not every possible size. Unsupported
 inputs to tabulated functions raise an OpenSCAD assertion.
 
+## API overview
+
+### Metric threads (`ThreadMetric.scad`)
+
+- `ThreadMetric(h, d, pitch=0, tol=0, tolAuto=true, tolPercent=50, screw=true, left=false)` creates a helical thread. A non-positive `pitch` selects the preferred pitch. `screw=true` creates an external thread; `false` creates an internal thread profile. `left=true` selects a left-hand thread.
+- `ThreadMetricPitch(d)` returns the preferred pitch for nominal diameter `d`.
+- `ThreadMetricID`, `ThreadMetricOD`, `ThreadMetricFD`, and `ThreadMetricDepth` return the corresponding profile dimensions.
+- With `tolAuto=true`, the tolerance is derived from the library's ISO 965 model; `tolPercent` ranges from 0 (tightest) to 100 (loosest). This makes full use of the tolerance for the flank
+diameter and stays within the allowed range for all other measurements. `tolPercent` default 
+is 50. With `tolAuto=false`, `tol` supplies the tolerance directly.
+
+The thread tables include preferred-series sizes from M2 to M64 and selected
+popular sizes from series 2. Check the source tables for the exact supported
+diameters and pitches.
+
+### Fastener measurements (`StdPartMeasurements.scad`)
+
+- `MetricWidthAcrossFlats(d)`
+- `MetricHeadCapAllenKey(d)` and `MetricCountersunkAllenKey(d)`
+- `MetricHeadCapHeight(d)`
+- `MetricNutHeight(d)` and `MetricSelfLockingNutHeight(d)`
+
+These are selected dimensions referenced to the DIN/ISO standards noted in the
+source comments.
+
+### Torx (`Torx.scad`)
+
+- `Torx2D(size)` creates a 2D profile; `Torx(size, h)` extrudes it.
+- `MetricHeadCapTorxSize(d)`, `MetricPanHeadTorxSize(d)`, and `MetricCountersunkTorxSize(d)` return typical drive sizes for selected screw diameters.
+
 ## Use the library
 
 Clone the repository:
@@ -58,35 +88,6 @@ ThreadMetric(h = 12, d = diameter);
 The paths in `use` are relative to the importing `.scad` file. For a standalone
 installation, copy the library folder into OpenSCAD's user library directory
 and adjust the path accordingly.
-
-## API overview
-
-### Metric threads (`ThreadMetric.scad`)
-
-- `ThreadMetricPitch(d)` returns the preferred pitch for nominal diameter `d`.
-- `ThreadMetric(h, d, pitch=0, tol=0, tolAuto=true, tolPercent=50, screw=true, left=false)` creates a helical thread. A non-positive `pitch` selects the preferred pitch. `screw=true` creates an external thread; `false` creates an internal thread profile. `left=true` selects a left-hand thread.
-- `ThreadMetricID`, `ThreadMetricOD`, `ThreadMetricFD`, and `ThreadMetricDepth` return the corresponding profile dimensions.
-- With `tolAuto=true`, the tolerance is derived from the library's ISO 965 model; `tolPercent` ranges from 0 (tightest) to 100 (loosest). This makes full use of the tolerance for the flank
-diameter and stays within the allowed range for all other measurements. With `tolAuto=false`, `tol` supplies the tolerance directly.
-
-The thread tables include preferred-series sizes from M2 to M64 and selected
-popular sizes from series 2. Check the source tables for the exact supported
-diameters and pitches.
-
-### Fastener measurements (`StdPartMeasurements.scad`)
-
-- `MetricWidthAcrossFlats(d)`
-- `MetricHeadCapAllenKey(d)` and `MetricCountersunkAllenKey(d)`
-- `MetricHeadCapHeight(d)`
-- `MetricNutHeight(d)` and `MetricSelfLockingNutHeight(d)`
-
-These are selected dimensions referenced to the DIN/ISO standards noted in the
-source comments.
-
-### Torx (`Torx.scad`)
-
-- `MetricHeadCapTorxSize(d)`, `MetricPanHeadTorxSize(d)`, and `MetricCountersunkTorxSize(d)` return typical drive sizes for selected screw diameters.
-- `Torx2D(size)` creates a 2D profile; `Torx(size, h)` extrudes it.
 
 ## Examples and tests
 
