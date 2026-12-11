@@ -1,2 +1,102 @@
 # StdThreads
-OpenSCAD library for ISO compliant threads.
+
+StdThreads is an OpenSCAD library of parametric ISO metric thread profiles,
+common metric fastener measurements, and Torx drive profiles. Dimensions are
+in millimetres.
+
+## Contents
+
+- `ThreadMetric.scad` — metric thread dimensions and helical geometry.
+- `StandardPartMeasurements.scad` — selected screw, nut, and hex-key dimensions.
+- `Torx.scad` — Torx dimensions and 2D/3D profiles.
+- [`examples/basic_usage.scad`](examples/basic_usage.scad) — a small rendered
+  example.
+
+The tables cover selected standard sizes, not every possible size. Unsupported
+inputs to tabulated functions raise an OpenSCAD assertion.
+
+## Use the library
+
+Clone the repository:
+
+```sh
+git clone https://github.com/motophil/StdThreads.git
+```
+
+Or add it to another Git repository as a submodule:
+
+```sh
+git submodule add https://github.com/motophil/StdThreads.git lib/StdThreads
+```
+
+Import the files needed by your design with `use`:
+
+```scad
+use <lib/StdThreads/ThreadMetric.scad>
+use <lib/StdThreads/StandardPartMeasurements.scad>
+
+diameter = 8;
+pitch = ThreadMetricPitch(diameter);
+
+echo(str("M", diameter, " pitch: ", pitch, " mm"));
+ThreadMetric(h = 12, d = diameter);
+```
+
+The paths in `use` are relative to the importing `.scad` file. For a standalone
+installation, copy the library folder into OpenSCAD's user library directory
+and adjust the path accordingly.
+
+## API overview
+
+### Metric threads (`ThreadMetric.scad`)
+
+- `ThreadMetricPitch(d)` returns the preferred pitch for nominal diameter `d`.
+- `ThreadMetric(h, d, pitch=0, tol=0, tolAuto=true, tolPercent=50, screw=true, left=false)` creates a helical thread. A non-positive `pitch` selects the preferred pitch. `screw=true` creates an external thread; `false` creates an internal thread profile. `left=true` selects a left-hand thread.
+- `ThreadMetricID`, `ThreadMetricOD`, `ThreadMetricFD`, and `ThreadMetricDepth` return the corresponding profile dimensions.
+- With `tolAuto=true`, the tolerance is derived from the library's ISO 965 model; `tolPercent` ranges from 0 (tightest) to 100 (loosest). With `tolAuto=false`, `tol` supplies the tolerance directly.
+
+The thread tables include preferred-series sizes from M2 to M64 and selected
+popular sizes from series 2. Check the source tables for the exact supported
+diameters and pitches.
+
+### Fastener measurements (`StandardPartMeasurements.scad`)
+
+- `MetricWidthAcrossFlats(d)`
+- `MetricHeadCapAllenKey(d)` and `MetricCountersunkAllenKey(d)`
+- `MetricHeadCapHeight(d)`
+- `MetricNutHeight(d)` and `MetricSelfLockingNutHeight(d)`
+
+These are selected dimensions referenced to the DIN/ISO standards noted in the
+source comments.
+
+### Torx (`Torx.scad`)
+
+- `MetricHeadCapTorxSize(d)`, `MetricPanHeadTorxSize(d)`, and `MetricCountersunkTorxSize(d)` return typical drive sizes for selected screw diameters.
+- `Torx2D(size)` creates a 2D profile; `Torx(size, h)` extrudes it.
+
+## Examples and tests
+
+Open `examples/basic_usage.scad` in OpenSCAD to preview example geometry. To
+compile the smoke test from the repository root:
+
+```sh
+openscad --hardwarnings -o /tmp/stdthreads-smoke.csg tests/smoke.scad
+```
+
+The GitHub Actions workflow runs the smoke test and compiles the example.
+
+## Accuracy and intended use
+
+This library is a modeling aid, not a substitute for checking the applicable
+standard, fastener specification, or manufacturing process. Printed and
+machined thread fit depends on the material, machine, orientation, and process;
+verify dimensions and fit for your application before relying on a part.
+
+## License
+
+The library is distributed under the GNU General Public License, version 3.
+See [`LICENSE`](LICENSE) for the full text.
+
+## Note
+
+This file is mainly AI generated.

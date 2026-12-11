@@ -1,0 +1,21 @@
+name: OpenSCAD
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenSCAD
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes openscad
+      - name: Compile smoke test and example
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          openscad --hardwarnings -o /tmp/stdthreads-smoke.csg tests/smoke.scad
+          openscad --hardwarnings -o /tmp/stdthreads-example.csg examples/basic_usage.scad
