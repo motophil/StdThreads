@@ -4,11 +4,12 @@ StdThreads is an OpenSCAD library of parametric ISO metric thread profiles,
 common metric fastener measurements, and Torx drive profiles. Dimensions are
 in millimetres.
 
-It follows the profile described in DIN 13 / ISO 724 closely, including notch 
-root radius and tolerances (6g/6H). Nuts and bolts 3D-printed with default
-middle tolerance work very well with each other and off-the-shelf fasteners. 
+It closely follows the thread profile described in DIN 13 / ISO 724, including
+the notch root radius and 6g/6H tolerances. 3D-printed nuts and bolts made with
+the default mid-range tolerance fit one another and off-the-shelf fasteners
+well.
 
-OpenSCAD's `$fn`, `$fa`, and `$fs` settings are observed.
+Thread mesh resolution respects OpenSCAD's `$fn`, `$fa`, and `$fs` settings.
 
 ## Preview
 
@@ -16,7 +17,7 @@ OpenSCAD's `$fn`, `$fa`, and `$fs` settings are observed.
   <img src="images/thread.png" alt="Close-up render of a metric thread profile" width="48%">
 </p>
 <p align="center">
-  <img src="images/threadExample.png" alt="Rendered example of an external thread and a matching  internal thread with cutaways" width="48%">
+  <img src="images/threadExample.png" alt="Rendered example of an external thread and a matching internal thread with cutaways" width="48%">
 </p>
 
 ## Contents
@@ -37,7 +38,7 @@ inputs to tabulated functions raise an OpenSCAD assertion.
 - `ThreadMetric(h, d, pitch=0, tol=0, tolAuto=true, tolPercent=50, screw=true, left=false)` creates a helical thread. `pitch=0` selects the preferred pitch. `screw=true` creates an external thread; `false` creates an internal thread profile. `left=true` selects a left-hand thread.
 - `ThreadMetricPitch(d)` returns the preferred pitch for nominal diameter `d`.
 - `ThreadMetricID`, `ThreadMetricOD`, `ThreadMetricFD`, and `ThreadMetricDepth` return the corresponding profile dimensions.
-- With `tolAuto=true`, the tolerance is derived from the library's ISO 965 model; `tolPercent` ranges from 0 (tightest) to 100 (loosest). This makes full use of the tolerance for the flank diameter and stays within the allowed range for all other measurements. `tolPercent` default is 50. With `tolAuto=false`, `tol` supplies the tolerance directly.
+- With `tolAuto=true`, the tolerance is derived from the library's ISO 965 model; `tolPercent` ranges from 0 (tightest) to 100 (loosest). The calculation applies the full tolerance to the flank diameter while keeping other measurements within their allowed ranges. `tolPercent` defaults to 50. With `tolAuto=false`, `tol` supplies the tolerance directly; larger values produce looser threads.
 
 The thread tables include preferred-series sizes from M2 to M64 and selected
 popular sizes from series 2. Check the source tables for the exact supported
@@ -50,7 +51,7 @@ diameters and pitches.
 - `MetricHeadCapHeight(d)`
 - `MetricNutHeight(d)` and `MetricSelfLockingNutHeight(d)`
 
-These are selected dimensions referenced to the DIN/ISO standards noted in the
+These selected dimensions are based on the DIN/ISO standards cited in the
 source comments.
 
 ### Torx (`Torx.scad`)
@@ -92,7 +93,7 @@ and adjust the path accordingly.
 ## Examples and tests
 
 Open `examples/basic_usage.scad` in OpenSCAD to preview example geometry. To
-compile the smoke test from the repository root:
+compile the smoke test from the library root:
 
 ```sh
 openscad --hardwarnings -o /tmp/stdthreads-smoke.csg tests/smoke.scad
@@ -127,4 +128,4 @@ See [`LICENSE`](LICENSE) for the full text.
 
 ## Note
 
-This file is mainly AI generated.
+This file was generated primarily with AI assistance.
