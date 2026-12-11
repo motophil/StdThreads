@@ -19,10 +19,6 @@ OpenSCAD's `$fn`, `$fa`, and `$fs` settings are observed.
   <img src="images/threadExample.png" alt="Rendered example of an external thread and a matching  internal thread with cutaways" width="48%">
 </p>
 
-## Outlook
-
-UNC and UNF threads can be added easily by supplying the necessary tables.
-
 ## Contents
 
 - `ThreadMetric.scad` — metric thread dimensions and helical geometry.
@@ -38,12 +34,10 @@ inputs to tabulated functions raise an OpenSCAD assertion.
 
 ### Metric threads (`ThreadMetric.scad`)
 
-- `ThreadMetric(h, d, pitch=0, tol=0, tolAuto=true, tolPercent=50, screw=true, left=false)` creates a helical thread. A non-positive `pitch` selects the preferred pitch. `screw=true` creates an external thread; `false` creates an internal thread profile. `left=true` selects a left-hand thread.
+- `ThreadMetric(h, d, pitch=0, tol=0, tolAuto=true, tolPercent=50, screw=true, left=false)` creates a helical thread. `pitch=0` selects the preferred pitch. `screw=true` creates an external thread; `false` creates an internal thread profile. `left=true` selects a left-hand thread.
 - `ThreadMetricPitch(d)` returns the preferred pitch for nominal diameter `d`.
 - `ThreadMetricID`, `ThreadMetricOD`, `ThreadMetricFD`, and `ThreadMetricDepth` return the corresponding profile dimensions.
-- With `tolAuto=true`, the tolerance is derived from the library's ISO 965 model; `tolPercent` ranges from 0 (tightest) to 100 (loosest). This makes full use of the tolerance for the flank
-diameter and stays within the allowed range for all other measurements. `tolPercent` default 
-is 50. With `tolAuto=false`, `tol` supplies the tolerance directly.
+- With `tolAuto=true`, the tolerance is derived from the library's ISO 965 model; `tolPercent` ranges from 0 (tightest) to 100 (loosest). This makes full use of the tolerance for the flank diameter and stays within the allowed range for all other measurements. `tolPercent` default is 50. With `tolAuto=false`, `tol` supplies the tolerance directly.
 
 The thread tables include preferred-series sizes from M2 to M64 and selected
 popular sizes from series 2. Check the source tables for the exact supported
@@ -121,6 +115,10 @@ verify dimensions and fit for your application before relying on a part.
 - [Torx screwdriver size chart (WKO)](https://www.wkooa.com/de/blog/torx-screwdriver-size-chart)
 - [Torx head fastener dimensions (Engineers Edge)](https://www.engineersedge.com/hardware/torx_head_fastener_basic_dimensions_15261.htm)
 - [Torx key widths (Anzugsmoment.de)](https://www.anzugsmoment.de/schl%C3%BCsselweite/innenvielzahn-tx-schl%C3%BCsselweite/)
+
+## Outlook
+
+UNC and UNF threads can be added easily by supplying the necessary tables.
 
 ## License
 
