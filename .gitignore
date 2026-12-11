@@ -1,0 +1,37 @@
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux file managers
+.directory
+.Trash-*
+
+# Editor and temporary backup files
+*~
+*.bak
+*.old
+*.orig
+*.rej
+*.swp
+*.swo
+*.tmp
+*.temp
+.#*
+\#*\#
+
+# 3D files
+*.stl
+*.3mf
