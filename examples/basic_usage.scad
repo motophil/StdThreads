@@ -2,7 +2,7 @@
 // ----------------------------------------------------------------------------
 
 use <../ThreadMetric.scad>
-use <../StdPartMeasurements.scad>
+use <../StdFastenerDimensions.scad>
 use <../Torx.scad>
 
 // ----------------------------------------------------------------------------
@@ -50,13 +50,14 @@ module TorxScrew(h = thread_height, d = diameter) {
 module HexNut(d = diameter) {
 
     h  = MetricNutHeight(d);
-    do = ThreadMetricID(d, screw = false);
+    do = ThreadMetricOD(d, screw = false);
     difference() {
         HexHead(d);
         ThreadMetric(h = h, d = d, screw = false);
         for(i = [0, 1])
             translate([0, 0, h * i])
-                cylinder(h = do / 2, d1 = do, d2 = 0);
+                mirror([0, 0, i])
+                    cylinder(h = do / 2, d1 = do, d2 = 0);
     }
 }
 

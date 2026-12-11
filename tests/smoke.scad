@@ -2,7 +2,7 @@
 // ----------------------------------------------------------------------------
 
 use <../ThreadMetric.scad>
-use <../StdPartMeasurements.scad>
+use <../StdFastenerDimensions.scad>
 use <../Torx.scad>
 
 // ----------------------------------------------------------------------------
