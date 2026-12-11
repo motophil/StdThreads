@@ -8,6 +8,8 @@ It follows the profile described in DIN 13 / ISO 724 closely, including notch
 root radius and tolerances (6g/6H). Nuts and bolts 3D-printed with default
 middle tolerance work very well with each other and off-the-shelf fasteners. 
 
+OpenSCAD's `$fn`, `$fa`, and `$fs` settings are observed.
+
 ## Preview
 
 <p align="center">
@@ -16,6 +18,10 @@ middle tolerance work very well with each other and off-the-shelf fasteners.
 <p align="center">
   <img src="images/threadExample.png" alt="Rendered example of an external thread and a matching  internal thread with cutaways" width="48%">
 </p>
+
+## Outlook
+
+UNC and UNF threads can be added easily by supplying the necessary tables.
 
 ## Contents
 
@@ -106,6 +112,15 @@ This library is a modeling aid, not a substitute for checking the applicable
 standard, fastener specification, or manufacturing process. Printed and
 machined thread fit depends on the material, machine, orientation, and process;
 verify dimensions and fit for your application before relying on a part.
+
+## Sources and references
+
+- [Metric ISO thread (Wikipedia)](https://de.wikipedia.org/wiki/Metrisches_ISO-Gewinde)
+- [ISO thread reference](https://www.iso-gewinde.at/)
+- [Schrauben-Lexikon](https://www.schrauben-lexikon.de/)
+- [Torx screwdriver size chart (WKO)](https://www.wkooa.com/de/blog/torx-screwdriver-size-chart)
+- [Torx head fastener dimensions (Engineers Edge)](https://www.engineersedge.com/hardware/torx_head_fastener_basic_dimensions_15261.htm)
+- [Torx key widths (Anzugsmoment.de)](https://www.anzugsmoment.de/schl%C3%BCsselweite/innenvielzahn-tx-schl%C3%BCsselweite/)
 
 ## License
 
