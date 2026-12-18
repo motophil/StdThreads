@@ -1,4 +1,5 @@
 // ----------------------------------------------------------------------------
+// ----------------------------------------------------------------------------
 // OpenSCAD library for DIN/ISO compliant threads M2 to M64,
 // all from preferred series 1 and some popular ones from series 2 (14-39)
 // Resources used:
@@ -168,7 +169,7 @@ function ThreadMetricToleranceField6(d, pitch, screw = true) =
 // Returns the radius of the thread trapezoid at the bottom (eighths = 0), top (eighths = 8) or anything inbetween. 
 // See also https://de.wikipedia.org/wiki/Metrisches_ISO-Gewinde#/media/Datei:ISO_and_UTS_Thread_Dimensions.de.svg
 
-function ThreadTrapezoid(d, pitch, eighths) = 
+function _ThreadTrapezoid(d, pitch, eighths) = 
 
     assert(eighths >= 0, str("eighths ", eighths, " < 0"))
     assert(eighths <= 8, str("eighths ", eighths, " > 8"))
@@ -179,7 +180,7 @@ function ThreadTrapezoid(d, pitch, eighths) =
 
 // Returns the offset from the trapezoid for notch bottom radius of the thread, -1 <= a <= 1 
 
-function ThreadNotchRadius(pitch, a, enable, screw) = 
+function _ThreadNotchRadius(pitch, a, enable, screw) = 
 
     enable ? 
         (cos(asin(a * sin(60))) - 0.5) * pitch / (cos(30) * (screw ? 8 : 16)) : 
@@ -190,19 +191,19 @@ function ThreadNotchRadius(pitch, a, enable, screw) =
 // Returns the radius of a metric thread at a given angle. a = 0 is 0 degrees, a = 1 is 360 degrees. 0 <= a <= 1 
 // See also https://de.wikipedia.org/wiki/Metrisches_ISO-Gewinde#/media/Datei:ISO_and_UTS_Thread_Dimensions.de.svg
 
-function ThreadProfile(d, pitch, a, screw) = 
+function _ThreadProfile(d, pitch, a, screw) = 
 
     assert(a >= 0, str("a ", a, " < 0"))
     assert(a <= 1, str("a ", a, " > 1"))
 
     (a <= 1 /  8) ? 
-        ThreadTrapezoid(d, pitch, 2) - ThreadNotchRadius(pitch, a * 8, enable = screw, screw = screw) :
+        _ThreadTrapezoid(d, pitch, 2) - _ThreadNotchRadius(pitch, a * 8, enable = screw, screw = screw) :
     (a <= 7 / 16) ? 
-        ThreadTrapezoid(d, pitch, a * 16) :
+        _ThreadTrapezoid(d, pitch, a * 16) :
     (a <= 1 /  2) ? 
-        ThreadTrapezoid(d, pitch, 7) + ThreadNotchRadius(pitch, 8 - a * 16, enable = !screw, screw = screw) :
+        _ThreadTrapezoid(d, pitch, 7) + _ThreadNotchRadius(pitch, 8 - a * 16, enable = !screw, screw = screw) :
  // (a >  1 /  2), recurse mirrored
-        ThreadProfile(d, pitch, 1 - a, screw);
+        _ThreadProfile(d, pitch, 1 - a, screw);
 
 // ----------------------------------------------------------------------------
 
@@ -210,7 +211,7 @@ function ThreadProfile(d, pitch, a, screw) =
 // or, with tolAuto = true, according to ISO 965, where tolPercent = 0 is the tightest allowed, tolPercent = 100 is the most loose.
 // Standard for screws is 6g, for internal threads 6H.
 
-function ThreadMetricTolerance(d, pitch, tol = 0, tolAuto = true, tolPercent = 50, screw = true) = 
+function _ThreadMetricTolerance(d, pitch, tol = 0, tolAuto = true, tolPercent = 50, screw = true) = 
 
     assert(pitch > 0, str("pitch ", pitch, " <= 0"))
     assert(tolPercent >= 0, str("tolPercent ", tolPercent, " < 0"))
@@ -228,13 +229,13 @@ function ThreadMetricTolerance(d, pitch, tol = 0, tolAuto = true, tolPercent = 5
 // Returns the radius of a metric thread including given tolerances at a given angle. a = 0 is 0 degrees, a = 1 is 360 degrees. 0 <= a <= 1 
 // See also https://de.wikipedia.org/wiki/Metrisches_ISO-Gewinde#/media/Datei:ISO_and_UTS_Thread_Dimensions.de.svg
 
-function ThreadMetricProfile(d, pitch = 0, a, tol = 0, tolAuto = true, tolPercent = 50, screw = true) = 
+function _ThreadMetricProfile(d, pitch = 0, a, tol = 0, tolAuto = true, tolPercent = 50, screw = true) = 
 
     let(
         p = (pitch > 0) ? pitch : ThreadMetricPitch(d)
     )
 
-    ThreadProfile(d, p, a, screw) + ThreadMetricTolerance(d, p, tol, tolAuto, tolPercent, screw) / 2;
+    _ThreadProfile(d, p, a, screw) + _ThreadMetricTolerance(d, p, tol, tolAuto, tolPercent, screw) / 2;
 
 // ----------------------------------------------------------------------------
 
@@ -242,7 +243,7 @@ function ThreadMetricProfile(d, pitch = 0, a, tol = 0, tolAuto = true, tolPercen
 
 function ThreadMetricID(d, pitch = 0, tol = 0, tolAuto = true, tolPercent = 50, screw = true) = 
 
-    2 * ThreadMetricProfile(d, pitch, 0, tol, tolAuto, tolPercent, screw);
+    2 * _ThreadMetricProfile(d, pitch, 0, tol, tolAuto, tolPercent, screw);
 
 // ----------------------------------------------------------------------------
 
@@ -250,7 +251,7 @@ function ThreadMetricID(d, pitch = 0, tol = 0, tolAuto = true, tolPercent = 50, 
 
 function ThreadMetricOD(d, pitch = 0, tol = 0, tolAuto = true, tolPercent = 50, screw = true) = 
 
-    2 * ThreadMetricProfile(d, pitch, 0.5, tol, tolAuto, tolPercent, screw);
+    2 * _ThreadMetricProfile(d, pitch, 0.5, tol, tolAuto, tolPercent, screw);
 
 // ----------------------------------------------------------------------------
 
@@ -258,7 +259,7 @@ function ThreadMetricOD(d, pitch = 0, tol = 0, tolAuto = true, tolPercent = 50, 
 
 function ThreadMetricFD(d, pitch = 0, tol = 0, tolAuto = true, tolPercent = 50, screw = true) = 
 
-    2 * ThreadMetricProfile(d, pitch, 0.25, tol, tolAuto, tolPercent, screw);
+    2 * _ThreadMetricProfile(d, pitch, 0.25, tol, tolAuto, tolPercent, screw);
 
 // ----------------------------------------------------------------------------
 
@@ -266,7 +267,7 @@ function ThreadMetricFD(d, pitch = 0, tol = 0, tolAuto = true, tolPercent = 50, 
 
 function ThreadMetricDepth(d, pitch = 0, tol = 0, tolAuto = true, tolPercent = 50, screw = true) = 
 
-    ThreadMetricProfile(d, pitch, 0.5, tol, tolAuto, tolPercent, screw) - ThreadMetricProfile(d, pitch, 0, tol, tolAuto, tolPercent, screw);
+    _ThreadMetricProfile(d, pitch, 0.5, tol, tolAuto, tolPercent, screw) - _ThreadMetricProfile(d, pitch, 0, tol, tolAuto, tolPercent, screw);
 
 // ----------------------------------------------------------------------------
 
@@ -285,6 +286,9 @@ module ThreadMetric(h, d, pitch = 0, tol = 0, tolAuto = true, tolPercent = 50, s
     linear_extrude(h, twist = (left ? 1 : -1) * 360 * h / p)
         polygon([
             for(a = [0 : 1 / steps : 1]) 
-                [sin(a * 360), cos(a * 360)] * ThreadMetricProfile(d, p, a, tol, tolAuto, tolPercent, screw)
+                [sin(a * 360), cos(a * 360)] * _ThreadMetricProfile(d, p, a, tol, tolAuto, tolPercent, screw)
         ]);
 }
+
+// ----------------------------------------------------------------------------
+// ----------------------------------------------------------------------------

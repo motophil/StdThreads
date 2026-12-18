@@ -63,7 +63,7 @@ for(d = [2, 2.5, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 27, 30, 33, 36, 
              " Screw OD: ", ods0, "-", ods100, 
              " FD: "      , fds0, "-", fds100, 
              " ID: "      , ids0, "-", ids100, 
-             " r:"        , 2 * ThreadNotchRadius(ThreadMetricPitch(d), 0, enable = true, screw = true), 
+             " r:"        , 2 * _ThreadNotchRadius(ThreadMetricPitch(d), 0, enable = true, screw = true), 
              " Nut OD: "  , odn0, "-", odn100, 
              " FD: "      , fdn0, "-", fdn100, 
              " ID: "      , idn0, "-", idn100));

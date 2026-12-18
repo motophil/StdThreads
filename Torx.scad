@@ -69,7 +69,7 @@ function MetricCountersunkTorxSize(d) =
 
 // Returns ISO 10664 dimension A for Torx sockets.
 
-function TorxA(size) =
+function _TorxA(size) =
 
     (size ==   5) ?  1.48 :
     (size ==   6) ?  1.75 :
@@ -98,7 +98,7 @@ function TorxA(size) =
 
 // Returns ISO 10664 dimension B for Torx sockets.
 
-function TorxB(size) =
+function _TorxB(size) =
 
     (size ==   5) ?  1.07 :
     (size ==   6) ?  1.27 :
@@ -127,7 +127,7 @@ function TorxB(size) =
 
 // Returns a scale to make sure the circles of the Torx shape meet. AI generated.
 
-function TorxRadiusScale(A, B) =
+function _TorxRadiusScale(A, B) =
 
     let(
         p     = A / 2,
@@ -147,11 +147,11 @@ function TorxRadiusScale(A, B) =
 
 // Returns the radius of the circle on which the Torx shape circles meet. AI generated.
 
-function TorxJoinRadius(A, B) =
+function _TorxJoinRadius(A, B) =
 
     let(
-        re = 0.1 * A * TorxRadiusScale(A, B),
-        ri = 0.175 * A * TorxRadiusScale(A, B),
+        re = 0.1 * A * _TorxRadiusScale(A, B),
+        ri = 0.175 * A * _TorxRadiusScale(A, B),
         B1 = B / 2 + ri,
         A1 = A / 2 - re
     )
@@ -164,13 +164,13 @@ function TorxJoinRadius(A, B) =
 
 module Torx2D(size) {
 
-    A  = TorxA(size);
-    B  = TorxB(size);
-    re = 0.1 * A * TorxRadiusScale(A, B);
-    ri = 0.175 * A * TorxRadiusScale(A, B);
+    A  = _TorxA(size);
+    B  = _TorxB(size);
+    re = 0.1 * A * _TorxRadiusScale(A, B);
+    ri = 0.175 * A * _TorxRadiusScale(A, B);
 
     difference() {
-        circle(r = TorxJoinRadius(A, B));
+        circle(r = _TorxJoinRadius(A, B));
         for(a = [0 : 60 : 359])
             rotate([0, 0, a])
                 translate([B / 2 + ri, 0, 0])
